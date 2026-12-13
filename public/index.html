@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Metrics | BMI Calculator</title>
+  <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+  <main class="app-card">
+    <header class="card-header">
+      <h1>Body Mass Index</h1>
+      <p>Calculate your health indicator using metric units</p>
+    </header>
+
+    <section class="card-body">
+      <form id="healthForm" action="/calculate-bmi" method="POST" novalidate>
+        <div class="input-row">
+          <div class="field-box">
+            <label for="userWeight">Weight (kg)</label>
+            <input type="number" id="userWeight" name="weight" step="any" placeholder="72.5" required>
+          </div>
+
+          <div class="field-box">
+            <label for="userHeight">Height (m)</label>
+            <input type="number" id="userHeight" name="height" step="any" placeholder="1.78" required>
+          </div>
+        </div>
+
+        <div id="validationAlert" class="alert-box" role="alert"></div>
+
+        <button type="submit" class="submit-btn">Compute Result</button>
+      </form>
+
+      <div class="legend-grid">
+        <div class="legend-item"><span class="dot dot-under"></span>&lt; 18.5 Underweight</div>
+        <div class="legend-item"><span class="dot dot-normal"></span>18.5 – 24.9 Normal</div>
+        <div class="legend-item"><span class="dot dot-over"></span>25.0 – 29.9 Overweight</div>
+        <div class="legend-item"><span class="dot dot-obese"></span>&ge; 30.0 Obese</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const healthForm = document.getElementById('healthForm');
+    const validationAlert = document.getElementById('validationAlert');
+
+    healthForm.addEventListener('submit', (event) => {
+      const w = parseFloat(document.getElementById('userWeight').value);
+      const h = parseFloat(document.getElementById('userHeight').value);
+
+      if (Number.isNaN(w) || Number.isNaN(h) || w <= 0 || h <= 0) {
+        event.preventDefault();
+        validationAlert.textContent = 'Both weight and height must be positive numbers greater than zero.';
+        validationAlert.classList.add('visible');
+      } else {
+        validationAlert.textContent = '';
+        validationAlert.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
